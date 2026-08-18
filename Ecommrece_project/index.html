@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechKart Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>TechKart Store</h1>
+    <p>Best Electronics At Best Prices</p>
+
+    <button id="darkBtn">🌙 Dark Mode</button>
+
+    <h2 id="openCart" style="cursor: pointer;">🛒 Cart Items: <span id="cart-count">0</span></h2>
+
+    <input type="text" id="search" placeholder="Search Product...">
+</header>
+
+<div class="filters">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('electronics')">Electronics</button>
+    <button onclick="filterProducts('accessories')">Accessories</button>
+</div>
+
+<div class="products">
+
+<div class="card" data-name="Laptop" data-category="electronics">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400" alt="Laptop">
+<h3>Laptop</h3>
+<p>₹50,000</p>
+<button>Add To Cart</button>
+</div>
+
+<div class="card" data-name="Phone" data-category="electronics">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="Smartphone">
+<h3>Phone</h3>
+<p>₹20,000</p>
+<button>Add To Cart</button>
+</div>
+
+<div class="card" data-name="Headphones" data-category="accessories">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+<h3>Headphones</h3>
+<p>₹3,000</p>
+<button>Add To Cart</button>
+</div>
+
+<div class="card" data-name="Smart Watch" data-category="electronics">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch">
+<h3>Smart Watch</h3>
+<p>₹5,000</p>
+<button>Add To Cart</button>
+</div>
+
+<div class="card" data-name="Camera" data-category="electronics">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400" alt="Digital Camera">
+<h3>Camera</h3>
+<p>₹30,000</p>
+<button>Add To Cart</button>
+</div>
+
+<div class="card" data-name="Keyboard" data-category="accessories">
+<img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=400" alt="Mechanical Keyboard">
+<h3>Keyboard</h3>
+<p>₹1,500</p>
+<button>Add To Cart</button>
+</div>
+
+</div>
+
+<div id="popup" class="popup">
+<div class="popup-content">
+<span id="close">&times;</span>
+<h2 id="productTitle"></h2>
+<p id="productPrice"></p>
+</div>
+</div>
+
+<div id="cartModal" class="popup">
+    <div class="popup-content">
+        <span id="closeCart">&times;</span>
+        <h2>Your Shopping Cart</h2>
+        <ul id="cartItemsList" style="list-style: none; padding: 0; margin: 20px 0; text-align: left; max-height: 200px; overflow-y: auto;">
+            </ul>
+        <h3 style="text-align: right; margin-bottom: 15px;">Total: ₹<span id="cartTotal">0</span></h3>
+        <button id="checkoutBtn" class="action-btn">Proceed to Checkout</button>
+    </div>
+</div>
+
+<div id="checkoutModal" class="popup">
+    <div class="popup-content">
+        <span id="closeCheckout">&times;</span>
+        <h2>Checkout</h2>
+        <form id="checkoutForm">
+            <h3 style="text-align: left; margin-top: 15px;">Shipping Address</h3>
+            <input type="text" class="form-input" placeholder="Full Name" required>
+            <textarea class="form-input" placeholder="Complete Address" rows="3" required></textarea>
+            
+            <h3 style="text-align: left; margin-top: 15px;">Payment Details</h3>
+            <input type="text" class="form-input" placeholder="Card Number (16 digits)" pattern="\d{16}" maxlength="16" required>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                <input type="text" class="form-input" placeholder="CVV" pattern="\d{3}" maxlength="3" required>
+            </div>
+            
+            <button type="submit" class="action-btn" style="margin-top: 20px;">Pay ₹<span id="payAmount">0</span> & Place Order</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
